@@ -1,9 +1,9 @@
 """
-Lightweight pyqtgraph / PyQt helpers for the Sony Spatial Reality Display.
+Lightweight pyqtgraph / PySide6 helpers for the Sony Spatial Reality Display.
 
 Use ``create_stereo_view`` (or ``SRDGLViewWidget`` + ``StereoPresenter``)::
 
-    from PyQt5 import QtWidgets
+    from PySide6 import QtWidgets
     import pyqtgraph.opengl as gl
     from spatial_reality.gl import create_stereo_view
 
@@ -26,13 +26,15 @@ import numpy as np
 from spatial_reality import bridge as srd
 
 try:
-    from PyQt5 import QtCore, QtGui, QtWidgets
+    # PySide6 (Qt 6), imported before pyqtgraph so pyqtgraph binds to it. Qt 6
+    # moved QOpenGLFramebufferObject(Format) from QtGui to QtOpenGL.
+    from PySide6 import QtCore, QtGui, QtOpenGL, QtWidgets
     import pyqtgraph as pg
     import pyqtgraph.opengl as gl
     import OpenGL.GL as GL
 except ImportError as exc:  # pragma: no cover
     raise ImportError(
-        "spatial_reality.gl requires PyQt5, pyqtgraph, and PyOpenGL"
+        "spatial_reality.gl requires PySide6, pyqtgraph, and PyOpenGL"
     ) from exc
 
 
@@ -47,7 +49,7 @@ def np_to_qmatrix(mat4: np.ndarray) -> QtGui.QMatrix4x4:
 
 def qmatrix_to_np(mat: QtGui.QMatrix4x4) -> np.ndarray:
     """Convert a QMatrix4x4 to a mathematical (row, col) numpy 4x4."""
-    # PyQt's copyDataTo() is row-major (matches the 16-arg QMatrix4x4 ctor).
+    # QMatrix4x4.copyDataTo() is row-major (matches the 16-arg ctor; checked under PySide6).
     return np.array(mat.copyDataTo(), dtype=np.float32).reshape(4, 4)
 
 
@@ -168,7 +170,7 @@ def configure_surface_format() -> None:
     fmt.setStencilBufferSize(8)
     fmt.setVersion(2, 1)
     try:
-        fmt.setProfile(QtGui.QSurfaceFormat.CompatibilityProfile)
+        fmt.setProfile(QtGui.QSurfaceFormat.OpenGLContextProfile.CompatibilityProfile)
     except AttributeError:
         pass
     QtGui.QSurfaceFormat.setDefaultFormat(fmt)
@@ -704,10 +706,10 @@ class StereoPresenter:
         ):
             return self._srd_fbo
 
-        fmt = QtGui.QOpenGLFramebufferObjectFormat()
-        fmt.setAttachment(QtGui.QOpenGLFramebufferObject.CombinedDepthStencil)
+        fmt = QtOpenGL.QOpenGLFramebufferObjectFormat()
+        fmt.setAttachment(QtOpenGL.QOpenGLFramebufferObject.Attachment.CombinedDepthStencil)
         fmt.setSamples(0)
-        self._srd_fbo = QtGui.QOpenGLFramebufferObject(w, h, fmt)
+        self._srd_fbo = QtOpenGL.QOpenGLFramebufferObject(w, h, fmt)
         if not self._srd_fbo.isValid():
             raise RuntimeError("Failed to create SRD offscreen framebuffer")
         self._srd_fbo_size = (w, h)
@@ -954,7 +956,7 @@ def create_stereo_view(
         win.resize(render_w, render_h)
         win.setMinimumSize(render_w, render_h)
     if not show_preview:
-        win.setAttribute(QtCore.Qt.WA_DontShowOnScreen, True)
+        win.setAttribute(QtCore.Qt.WidgetAttribute.WA_DontShowOnScreen, True)
     win.setCameraPosition(
         distance=camera_distance,
         elevation=camera_elevation,

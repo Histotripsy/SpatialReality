@@ -9,7 +9,7 @@ Layers
 
 ``spatial_reality.gl``
     ``create_stereo_view`` / ``SRDGLViewWidget`` + ``StereoPresenter`` +
-    ``SRDAppAbstract`` for PyQt / pyqtgraph.opengl scenes.
+    ``SRDAppAbstract`` for PySide6 / pyqtgraph.opengl scenes.
 """
 
 from __future__ import annotations
@@ -73,7 +73,7 @@ __all__ = [
     "view_matrix",
 ]
 
-# Optional GL exports — available when PyQt5 / pyqtgraph / PyOpenGL are installed.
+# Optional GL exports — available when PySide6 / pyqtgraph / PyOpenGL are installed.
 try:
     from spatial_reality.gl import (  # noqa: F401
         SRDGLViewWidget,
