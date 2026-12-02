@@ -32,7 +32,7 @@ import signal
 import numpy as np
 import pyqtgraph as pg
 import pyqtgraph.opengl as gl
-from PyQt5 import QtCore, QtWidgets
+from PySide6 import QtCore, QtWidgets
 
 from pathlib import Path
 import sys
@@ -216,11 +216,11 @@ class PoseOrbitTest(SRDAppAbstract):
 
     def keyPressEvent(self, ev):
         key = ev.key()
-        if key == QtCore.Qt.Key_Escape:
+        if key == QtCore.Qt.Key.Key_Escape:
             QtWidgets.QApplication.instance().quit()
-        elif key == QtCore.Qt.Key_R:
+        elif key == QtCore.Qt.Key.Key_R:
             self._reset_home()
-        elif key == QtCore.Qt.Key_F:
+        elif key == QtCore.Qt.Key.Key_F:
             self.presenter.follow_preview_camera = (
                 not self.presenter.follow_preview_camera
             )
@@ -228,13 +228,13 @@ class PoseOrbitTest(SRDAppAbstract):
                 f"  follow_preview_camera="
                 f"{'ON' if self.presenter.follow_preview_camera else 'OFF'}"
             )
-        elif key == QtCore.Qt.Key_1:
+        elif key == QtCore.Qt.Key.Key_1:
             self.set_world_transform(display_magnification=1.0)
             print("  magnification=1")
-        elif key == QtCore.Qt.Key_2:
+        elif key == QtCore.Qt.Key.Key_2:
             self.set_world_transform(display_magnification=10.0)
             print("  magnification=10")
-        elif key == QtCore.Qt.Key_3:
+        elif key == QtCore.Qt.Key.Key_3:
             self.set_world_transform(display_magnification=15.0)
             print("  magnification=15")
 
@@ -272,7 +272,7 @@ def main(argv=None):
         follow_preview_camera=not args.no_follow_camera,
     )
     demo.onStart()
-    code = app.exec_()
+    code = app.exec()
     demo.onExit()
     return code
 

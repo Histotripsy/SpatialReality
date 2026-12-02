@@ -39,7 +39,7 @@ dependencies = [
 
 [project.optional-dependencies]
 gl = [
-    "PyQt5",
+    "PySide6",
     "pyqtgraph",
     "PyOpenGL",
 ]

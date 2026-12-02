@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import numpy as np
 import pyqtgraph.opengl as gl
-from PyQt5 import QtCore, QtWidgets
+from PySide6 import QtCore, QtWidgets
 
 from pathlib import Path
 import sys
@@ -55,7 +55,7 @@ def main():
 
     win.show()
     presenter.schedule_present(0)
-    app.exec_()
+    app.exec()
     presenter.shutdown()
 
 

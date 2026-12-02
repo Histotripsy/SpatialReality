@@ -21,7 +21,7 @@ import signal
 import numpy as np
 import pyqtgraph as pg
 import pyqtgraph.opengl as gl
-from PyQt5 import QtCore, QtWidgets
+from PySide6 import QtCore, QtWidgets
 
 from pathlib import Path
 import sys
@@ -218,14 +218,14 @@ class SphereCloudDemo(SRDAppAbstract):
 
     def keyPressEvent(self, ev):
         key = ev.key()
-        if key == QtCore.Qt.Key_Space:
+        if key == QtCore.Qt.Key.Key_Space:
             self.paused = not self.paused
             print("paused" if self.paused else "running")
-        elif key == QtCore.Qt.Key_R:
+        elif key == QtCore.Qt.Key.Key_R:
             self._reseed()
             self.scatter.setData(pos=self.pos, color=self.colors)
             print("reseeded")
-        elif key == QtCore.Qt.Key_Escape:
+        elif key == QtCore.Qt.Key.Key_Escape:
             QtWidgets.QApplication.instance().quit()
 
 
@@ -279,7 +279,7 @@ def main(argv=None):
         demo.win.resize(900, 700)
         demo.win.show()
 
-    app.exec_()
+    app.exec()
     demo.onExit()
 
 

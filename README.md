@@ -123,10 +123,10 @@ finally:
 `present_stereo_frame` is poll → track → submit in one call; returns `False`
 when the SRD window closes.
 
-### PyQt / pyqtgraph (recommended for 3D scenes)
+### PySide6 / pyqtgraph (recommended for 3D scenes)
 
 ```python
-from PyQt5 import QtWidgets
+from PySide6 import QtWidgets
 import pyqtgraph.opengl as gl
 from spatial_reality.gl import create_stereo_view
 

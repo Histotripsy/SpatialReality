@@ -39,7 +39,7 @@ import signal
 import numpy as np
 import pyqtgraph as pg
 import pyqtgraph.opengl as gl
-from PyQt5 import QtCore, QtWidgets
+from PySide6 import QtCore, QtWidgets
 
 from pathlib import Path
 import sys
@@ -211,29 +211,29 @@ class RulerTest(SRDAppAbstract):
     def keyPressEvent(self, ev):
         key = ev.key()
         changed = False
-        if key == QtCore.Qt.Key_1:
+        if key == QtCore.Qt.Key.Key_1:
             self.set_world_transform(display_magnification=1.0)
             changed = True
-        elif key == QtCore.Qt.Key_2:
+        elif key == QtCore.Qt.Key.Key_2:
             self.set_world_transform(display_magnification=10.0)
             changed = True
-        elif key == QtCore.Qt.Key_3:
+        elif key == QtCore.Qt.Key.Key_3:
             self.set_world_transform(display_magnification=15.0)
             changed = True
-        elif key in (QtCore.Qt.Key_Plus, QtCore.Qt.Key_Equal):
+        elif key in (QtCore.Qt.Key.Key_Plus, QtCore.Qt.Key.Key_Equal):
             self.set_world_transform(
                 display_magnification=float(self.display_magnification) + 1.0
             )
             changed = True
-        elif key == QtCore.Qt.Key_Minus:
+        elif key == QtCore.Qt.Key.Key_Minus:
             self.set_world_transform(
                 display_magnification=max(0.5, float(self.display_magnification) - 1.0)
             )
             changed = True
-        elif key == QtCore.Qt.Key_R:
+        elif key == QtCore.Qt.Key.Key_R:
             self.win.setCameraPosition(distance=40, elevation=25, azimuth=45)
             self.win.opts["center"] = pg.Vector(self.length_mm * 0.5, 0, 0)
-        elif key == QtCore.Qt.Key_Escape:
+        elif key == QtCore.Qt.Key.Key_Escape:
             QtWidgets.QApplication.instance().quit()
             return
         if changed:
@@ -287,7 +287,7 @@ def main(argv=None):
         )
         demo.win.resize(900, 700)
         demo.win.show()
-    app.exec_()
+    app.exec()
     demo.onExit()
 
 
